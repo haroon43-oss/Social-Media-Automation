@@ -1,0 +1,21 @@
+{
+  "name": "social-autopilot",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Pick a niche and a platform; Autopilot researches, picks a video, writes the copy, chooses a time and posts.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node scripts/check.js",
+    "test": "node test/logic.test.js && node test/llm.test.js && node test/pipeline.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "googleapis": "^144.0.0"
+  }
+}
