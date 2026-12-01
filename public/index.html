@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autopilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Autopilot</h1>
+    <div id="sessionBar" class="session-bar" hidden>
+      <span id="userEmail" class="hint"></span>
+      <button id="logout" class="ghost" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main id="auth" class="auth-shell">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <p class="eyebrow">SOCIAL AUTOPILOT</p>
+      <h2 id="authTitle">Welcome back</h2>
+      <p id="authIntro" class="hint">Sign in to manage your accounts and publishing runs.</p>
+      <div id="authMessage" class="toast" role="status" aria-live="polite" hidden></div>
+      <form id="loginForm">
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" minlength="8" required>
+        </label>
+        <button class="primary auth-submit" type="submit">Sign in</button>
+        <p class="auth-switch">New here? <button id="showRegister" class="link-button" type="button">Create an account</button></p>
+      </form>
+      <form id="registerForm" hidden>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Password <span class="hint">at least 8 characters</span>
+          <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <button class="primary auth-submit" type="submit">Create account</button>
+        <p class="auth-switch">Already registered? <button id="showLogin" class="link-button" type="button">Sign in</button></p>
+      </form>
+    </section>
+  </main>
+
+  <main id="app" hidden>
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <section aria-labelledby="h-where">
+      <h2 id="h-where">Where to post</h2>
+      <div id="platforms" class="tiles"></div>
+    </section>
+
+    <section aria-labelledby="h-niche">
+      <h2 id="h-niche">Your niche</h2>
+      <div class="row">
+        <label class="grow">Niche
+          <select id="nichePreset"></select>
+        </label>
+        <label id="customWrap" class="grow" hidden>Your own niche
+          <input id="nicheCustom" maxlength="80" placeholder="e.g. Urdu poetry, vintage watches">
+        </label>
+      </div>
+      <label>Extra keywords <span class="hint">optional, comma separated. Autopilot searches these as well.</span>
+        <input id="keywords" placeholder="e.g. morning routine, home workout">
+      </label>
+    </section>
+
+    <section aria-labelledby="h-lib">
+      <h2 id="h-lib">Library</h2>
+      <p class="hint">Autopilot picks from these folders on your computer. You can also drop files straight into them. Name a thumbnail like its video (<code>trip.mp4</code> and <code>trip.jpg</code>) to pair them. An optional <code>trip.json</code> describing the video helps it match trends.</p>
+      <div class="row">
+        <div class="grow"><strong id="vCount">0</strong> videos
+          <input id="vFiles" type="file" accept=".mp4,.mov,.m4v,.webm,.json" multiple hidden>
+          <button class="ghost" data-pick="vFiles">Add videos</button>
+          <p id="vDir" class="hint path"></p>
+          <ul id="vList" class="files"></ul>
+        </div>
+        <div class="grow"><strong id="tCount">0</strong> thumbnails
+          <input id="tFiles" type="file" accept=".jpg,.jpeg,.png" multiple hidden>
+          <button class="ghost" data-pick="tFiles">Add thumbnails</button>
+          <p id="tDir" class="hint path"></p>
+          <ul id="tList" class="files"></ul>
+        </div>
+      </div>
+      <p id="uploadStatus" class="hint" role="status"></p>
+    </section>
+
+    <details class="opts">
+      <summary>Options</summary>
+      <div class="grid">
+        <label>Publish time
+          <select data-s="publishMode"><option value="schedule">Best time from my analytics</option><option value="now">Right away</option></select>
+        </label>
+        <label>Before publishing
+          <select data-s="autoPublish"><option value="true">Publish automatically</option><option value="false">Wait for my approval</option></select>
+        </label>
+        <label>Your time zone
+          <input data-s="timezone" placeholder="e.g. Europe/London">
+        </label>
+        <label>Video format
+          <select data-s="format"><option value="long">Standard video</option><option value="short">Short vertical video</option></select>
+        </label>
+        <label>Language
+          <input data-s="language" placeholder="English">
+        </label>
+        <label>Tone
+          <input data-s="tone" placeholder="Friendly and clear">
+        </label>
+        <label>YouTube visibility when posting right away
+          <select data-s="youtubePrivacy"><option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select>
+        </label>
+        <label id="pageWrap" hidden>Facebook Page to use
+          <select data-s="metaPageId" id="metaPage"></select>
+        </label>
+      </div>
+      <label>Competitor Facebook Page IDs <span class="hint">optional, separated by commas</span>
+        <input data-s="competitorPages" placeholder="123456789, 987654321">
+      </label>
+      <label>Reference posts <span class="hint">optional. One title or caption per line. Used when public trend search is unavailable.</span>
+        <textarea data-s="referenceText" rows="4"></textarea>
+      </label>
+      <label class="check"><input type="checkbox" data-s="allowRepost"> Allow posting the same video again</label>
+    </details>
+
+    <div class="runbar">
+      <button id="run" class="primary">Run Autopilot</button>
+      <span id="runHint" class="hint"></span>
+    </div>
+
+    <section aria-labelledby="h-runs">
+      <h2 id="h-runs">Runs</h2>
+      <div id="jobs"><p class="hint">Nothing yet. Pick a platform and a niche, then run.</p></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
